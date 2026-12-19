@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<meta name="description" content="ANDRA-AM: cari preset Alight Motion dari TikTok dan aktifkan premium dengan mudah.">
+<title>ANDRA-AM</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('andra_theme'))||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Buka menu"><span class="bars"><i></i><i></i><i></i></span></button>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 10 22 16 16 22 10 16Z" fill="currentColor"/></svg>
+      ANDRA-AM
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Ganti tema"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+  </header>
+  <div class="ruler" aria-hidden="true"></div>
+
+  <main>
+    <section id="premium">
+      <h1>Aktifkan Premium</h1>
+      <p class="sub" id="a-desc">Masukkan Gmail akun Alight Motion, lalu tempel magic link yang masuk ke inbox. Jangan bagikan magic link ke orang lain.</p>
+
+      <div class="panel">
+        <div class="label">Email Alight Motion</div>
+        <form id="f-alight" novalidate>
+          <input type="email" id="email" placeholder="nama@gmail.com" autocomplete="email" aria-label="Email">
+          <div class="row"><button type="button" id="paste-email">Tempel</button><button type="button" id="clear-email">Hapus</button></div>
+          <button type="submit" class="solid block" id="b-alight">Kirim link</button>
+        </form>
+      </div>
+
+      <div class="panel" id="p-magic" hidden>
+        <div class="label">Magic link dari Gmail</div>
+        <p class="text" id="a-note" style="margin-bottom:12px"></p>
+        <form id="f-magic" novalidate>
+          <input type="url" id="magic" placeholder="https://..." autocomplete="off" aria-label="Magic link">
+          <div class="row"><button type="button" id="paste-magic">Tempel</button><button type="button" id="clear-magic">Hapus</button></div>
+          <button type="submit" class="solid block" id="b-magic">Proses</button>
+        </form>
+      </div>
+
+      <div class="status" id="r-alight" aria-live="polite"></div>
+
+      <div class="panel">
+        <div class="label">Cara berlangganan resmi</div>
+        <ol class="text"><li>Pasang Alight Motion dari Play Store atau App Store.</li><li>Masuk ke akunmu di aplikasi.</li><li>Buka menu membership di aplikasi.</li><li>Pilih paket, cek harga dan masa berlaku, lalu bayar lewat toko aplikasi.</li></ol>
+        <a class="btn solid block" href="https://play.google.com/store/apps/details?id=com.alightcreative.motion" target="_blank" rel="noopener noreferrer">Buka di Play Store</a>
+      </div>
+
+      <div class="panel">
+        <div class="label">Sudah beli tapi belum aktif?</div>
+        <p class="text">Pastikan akun toko aplikasi sama dengan saat membeli, perbarui aplikasi, lalu pulihkan pembelian. Kalau masih gagal, hubungi dukungan resmi Alight Motion.</p>
+      </div>
+    </section>
+
+    <section id="finder" hidden>
+      <h1>Cari preset dari TikTok</h1>
+      <p class="sub">Tempel link video TikTok, ANDRA-AM carikan link preset Alight Motion-nya.</p>
+      <div class="panel">
+        <div class="label">Link TikTok</div>
+        <form id="form" novalidate>
+          <input type="url" id="link" placeholder="https://vt.tiktok.com/..." autocomplete="off" aria-label="Link TikTok">
+          <div class="row"><button type="button" id="paste">Tempel</button><button type="button" id="clear">Hapus</button></div>
+          <button type="submit" class="solid block" id="go">Cari preset</button>
+        </form>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div id="result"></div>
+    </section>
+
+    <section id="activity" hidden>
+      <h1>Riwayat pencarian</h1>
+      <p class="sub">Tersimpan hanya di browser perangkat ini.</p>
+      <input type="search" id="search" placeholder="Cari judul atau link" aria-label="Cari riwayat">
+      <div class="row" style="margin:8px 0 14px"><button id="favOnly" aria-pressed="false">☆ Favorit saja</button><button id="wipe">Hapus semua</button></div>
+      <div id="list"></div>
+    </section>
+
+    <section id="owner" hidden>
+      <div class="panel center owner-card">
+        <div class="avatar"><span>A</span></div>
+        <h1>Andra</h1>
+        <p class="text">Pembuat ANDRA-AM. Website ini membantu kamu mencari preset Alight Motion dari video TikTok, mengunduh video atau audionya, dan menyimpan riwayat pencarian.</p>
+        <div class="socials" data-socials></div>
+      </div>
+      <div class="panel">
+        <div class="label">Yang kamu dapat</div>
+        <label class="check"><input type="checkbox" checked><span><b>Cari preset cepat</b>Tidak perlu mencari link satu per satu.</span></label>
+        <label class="check"><input type="checkbox" checked><span><b>Download video dan audio</b>Simpan referensi editing. Hormati hak pembuatnya.</span></label>
+        <label class="check"><input type="checkbox" checked><span><b>Riwayat dan favorit</b>Preset lama gampang ditemukan lagi.</span></label>
+        <label class="check"><input type="checkbox" checked><span><b>5 pilihan tema</b>Gelap, terang, ungu, dan AMOLED.</span></label>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">ANDRA-AM · Owner: Andra<br>Tidak berafiliasi dengan Alight Motion maupun TikTok.</footer>
+</div>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <div class="tl">
+    <i class="playhead" aria-hidden="true"></i>
+    <button data-page="premium">AM Premium</button>
+    <button data-page="finder">AM Finder</button>
+    <button data-page="activity">Riwayat</button>
+    <button data-page="owner">Owner</button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" inert>
+  <div class="d-head"><div class="brand">Menu</div><button class="icon-btn" id="close" aria-label="Tutup menu">✕</button></div>
+
+  <div class="label">Tema</div>
+  <div class="themes">
+    <button class="sw" data-theme="dark" aria-pressed="false"><i></i>Gelap</button>
+    <button class="sw" data-theme="light" aria-pressed="false"><i></i>Terang</button>
+    <button class="sw" data-theme="purple" aria-pressed="false"><i></i>Ungu</button>
+    <button class="sw" data-theme="amoled" aria-pressed="false"><i></i>AMOLED</button>
+  </div>
+
+  <button class="block" data-open="guide">Panduan</button>
+  <div class="panel" id="guide" hidden style="margin-top:10px">
+    <ol class="text"><li>Di TikTok, tekan Bagikan lalu Salin link.</li><li>Buka AM Finder, tekan Tempel, lalu Cari preset.</li><li>Tekan Buka preset atau Salin link.</li><li>Lihat hasil lama di Riwayat, tekan ☆ untuk favorit.</li></ol>
+    <p class="text" style="margin-top:10px">Link TikTok yang kamu cari dikirim ke layanan pihak ketiga. Kalau layanan itu mati, pencarian ikut gagal.</p>
+  </div>
+  <button class="block" data-open="settings">Pengaturan</button>
+  <div class="panel" id="settings" hidden style="margin-top:10px">
+    <label class="setting">Simpan riwayat<input type="checkbox" data-set="save"></label>
+    <label class="setting">Batasi 20 riwayat (favorit tetap)<input type="checkbox" data-set="limit"></label>
+    <label class="setting">Pakai server cadangan<input type="checkbox" data-set="proxy"></label>
+    <label class="setting">Matikan animasi<input type="checkbox" data-set="calm"></label>
+    <button class="block" id="reset">Reset pengaturan</button>
+  </div>
+  <div class="label" style="margin-top:22px">Ikuti Andra</div>
+  <div class="socials" data-socials></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Ikuti Andra" hidden><div>
+  <div class="avatar sm"><span>A</span></div>
+  <h2>Halo, aku Andra</h2>
+  <p class="text">Ikuti aku untuk info preset dan update ANDRA-AM.</p>
+  <div class="socials" data-socials></div>
+  <button class="block" id="later">Nanti saja</button>
+</div></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
