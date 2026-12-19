@@ -1,0 +1,1 @@
+window.ANDRA={owner:{name:"Andra"},socials:[],premium:{send:"https://api.qsr.web.id/alight/send",verify:"https://api.qsr.web.id/alight/verify",apikey:"qsr",timeout:30000,cooldown:30},finder:{video:"https://www.tikwm.com/api/?url=",preset:"https://api.nexadev.my.id/api/ampreset?url=",proxy:"https://api.allorigins.win/raw?url="}};
