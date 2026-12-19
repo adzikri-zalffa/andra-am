@@ -1,0 +1,29 @@
+/* ANDRA-AM — 4 tema: dark (default), light, purple, amoled */
+:root,[data-theme="dark"]{
+  --bg:#0d0f14;--panel:#141821;--panel2:#10131a;--line:#222836;--line2:#323b4f;
+  --ink:#eef2f8;--dim:#8d97ab;--accent:#4cc9ff;--accent-ink:#04141c;
+  --ok:#5fe3a1;--warn:#ff7b8f;--amber:#ffc857;
+  --glow:rgba(76,201,255,.14);--glow2:rgba(120,110,255,.10);--shade:rgba(0,0,0,.72);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f3f5f9;--panel:#ffffff;--panel2:#f8f9fc;--line:#dde2ec;--line2:#c3cad9;
+  --ink:#141a26;--dim:#5d677c;--accent:#1f5eff;--accent-ink:#ffffff;
+  --ok:#0e8a56;--warn:#d32f4a;--amber:#b87800;
+  --glow:rgba(31,94,255,.10);--glow2:rgba(255,140,60,.08);--shade:rgba(20,26,38,.45);
+  color-scheme:light;
+}
+[data-theme="purple"]{
+  --bg:#140c26;--panel:#1d1236;--panel2:#180f2d;--line:#2f2051;--line2:#46307a;
+  --ink:#f3ecff;--dim:#a799c9;--accent:#c08bff;--accent-ink:#1a0b33;
+  --ok:#7cf0b8;--warn:#ff86b0;--amber:#ffd27a;
+  --glow:rgba(192,139,255,.20);--glow2:rgba(255,95,200,.12);--shade:rgba(10,4,24,.78);
+  color-scheme:dark;
+}
+[data-theme="amoled"]{
+  --bg:#000000;--panel:#0a0a0a;--panel2:#050505;--line:#1c1c1c;--line2:#2e2e2e;
+  --ink:#f5f5f5;--dim:#858585;--accent:#ff3d81;--accent-ink:#ffffff;
+  --ok:#4ade80;--warn:#ff6b6b;--amber:#fbbf24;
+  --glow:rgba(255,61,129,.10);--glow2:transparent;--shade:rgba(0,0,0,.88);
+  color-scheme:dark;
+}
